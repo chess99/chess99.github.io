@@ -11,7 +11,7 @@ export const projects: Project[] = [
   {
     id: 'ai-reading',
     title: '晨笙阅读',
-    description: 'AI 驱动的书籍解读与知识分享平台，全文搜索，标签浏览。',
+    description: '用于选书、复盘与主题学习的书籍解读平台，提供单本解读、跨书主题阅读与全文搜索。',
     href: 'https://read.cearl.cc/',
     tags: ['AI', 'READING'],
     cover: '/covers/ai-reading.png',
