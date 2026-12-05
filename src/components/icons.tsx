@@ -8,6 +8,35 @@ export function IconGitHub(props: SVGProps<SVGSVGElement>) {
   )
 }
 
+const toolIconPaths = {
+  pen: 'M4 19h16M5 15l1-4L15 2l4 4-9 9-5 1zm8-11 4 4',
+  chart: 'M4 4v15h16M7 14l4-5 3 3 5-6M16 6h3v3',
+  folder: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7zm5 6h8m-6 3h4',
+  terminal: 'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm2 5 3 2-3 2m6 0h4',
+  component: 'M12 3 3 8l9 5 9-5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5',
+}
+
+export type ToolIconName = keyof typeof toolIconPaths | 'github'
+
+export function IconTool({ name, className }: { name: ToolIconName; className?: string }) {
+  if (name === 'github') return <IconGitHub className={className} />
+
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={toolIconPaths[name]} />
+    </svg>
+  )
+}
+
 export function IconMail(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>

@@ -1,37 +1,38 @@
 import React from 'react'
 import { profile } from './data/profile'
-import { projects, type Project } from './data/projects'
+import { projects, type FeaturedProject, type ToolProject } from './data/projects'
 import {
   IconGitHub,
   IconJike,
+  IconTool,
   IconXiaohongshu,
   IconWechat,
 } from './components/icons'
 
-function SectionHeader({
-  index,
-  title,
-  subtitle,
-}: {
-  index: string
-  title: string
-  subtitle: string
-}) {
+function SectionHeader({ title }: { title: string }) {
   return (
-    <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-ink/[0.1] pb-4">
-      <div className="flex items-center gap-3">
-        <span className="font-serif text-[18px] italic text-vermilion">{index}</span>
-        <span className="h-3.5 w-[1.5px] bg-ink/15" aria-hidden="true" />
-        <h2 className="text-[18px] font-semibold tracking-tight text-ink sm:text-[20px]">
-          {title}
-        </h2>
-      </div>
-      <p className="text-[13px] text-muted">{subtitle}</p>
+    <h2 className="border-b border-ink/10 pb-4 text-[19px] font-semibold tracking-tight text-ink sm:text-[22px]">
+      {title}
+    </h2>
+  )
+}
+
+function ProductPreview({ project, className = '' }: { project: FeaturedProject; className?: string }) {
+  return (
+    <div className={`product-preview ${className}`} data-project={project.id}>
+      <img
+        src={project.cover.src}
+        width={project.cover.width}
+        height={project.cover.height}
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
     </div>
   )
 }
 
-function FlagshipCard({ project }: { project: Project }) {
+function FlagshipCard({ project }: { project: FeaturedProject }) {
   return (
     <a
       href={project.href}
@@ -62,17 +63,7 @@ function FlagshipCard({ project }: { project: Project }) {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink/[0.08] pt-4">
-          <div className="flex flex-wrap gap-1.5">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded border border-ink/[0.1] bg-paper/80 px-2 py-0.5 text-[10px] font-medium tracking-wider text-muted"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
+        <div className="border-t border-ink/[0.08] pt-4">
           <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-vermilion transition-transform duration-200 group-hover:translate-x-0.5">
             {project.ctaLabel}
             <span aria-hidden="true">→</span>
@@ -80,20 +71,15 @@ function FlagshipCard({ project }: { project: Project }) {
         </div>
       </div>
 
-      <div className="relative overflow-hidden border-t border-ink/[0.08] bg-[#EDE8DC] lg:col-span-7 lg:border-l lg:border-t-0">
-        {project.cover && (
-          <img
-            src={project.cover}
-            alt={project.title}
-            className="h-full w-full object-cover transition-transform duration-500 ease-ios group-hover:scale-[1.02]"
-          />
-        )}
-      </div>
+      <ProductPreview
+        project={project}
+        className="aspect-[2/1] border-t border-ink/[0.08] lg:col-span-7 lg:aspect-auto lg:border-l lg:border-t-0"
+      />
     </a>
   )
 }
 
-function FeaturedCard({ project }: { project: Project }) {
+function FeaturedCard({ project }: { project: FeaturedProject }) {
   return (
     <a
       href={project.href}
@@ -101,101 +87,60 @@ function FeaturedCard({ project }: { project: Project }) {
       rel="noopener noreferrer"
       className="group flex flex-col overflow-hidden rounded-2xl border border-ink/[0.1] bg-paper-card shadow-sm transition-all duration-300 ease-ios hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
     >
-      <div className="aspect-[16/10] w-full overflow-hidden border-b border-ink/[0.08] bg-[#EDE8DC]">
-        {project.cover && (
-          <img
-            src={project.cover}
-            alt={project.title}
-            className="h-full w-full object-cover object-top transition-transform duration-500 ease-ios group-hover:scale-[1.02]"
-          />
-        )}
-      </div>
+      <ProductPreview project={project} className="aspect-[16/10] border-b border-ink/[0.08]" />
       <div className="flex flex-1 flex-col justify-between gap-4 p-5 sm:p-6">
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="text-[17px] font-semibold tracking-tight text-ink">
-              {project.title}
-            </h3>
-            <span className="rounded-full border border-ink/[0.1] bg-paper px-2.5 py-0.5 text-[11px] font-medium text-muted">
-              {project.status}
-            </span>
-          </div>
-          <p className="text-[13px] leading-relaxed text-ink/70">
+        <div className="space-y-2">
+          <h3 className="text-[18px] font-semibold tracking-tight text-ink">
+            {project.title}
+          </h3>
+          <p className="text-[14px] leading-relaxed text-ink/70">
             {project.description}
           </p>
         </div>
-
-        <div className="flex items-center justify-between gap-2 pt-1">
-          <div className="flex flex-wrap gap-1.5">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded border border-ink/[0.1] bg-paper/80 px-1.5 py-0.5 text-[10px] font-medium tracking-wider text-muted"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-          <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-ink/75 transition-colors group-hover:text-vermilion">
-            {project.ctaLabel}
-            <span aria-hidden="true">→</span>
-          </span>
-        </div>
+        <span className="inline-flex items-center gap-1 self-start text-[13px] font-semibold text-ink/75 transition-colors group-hover:text-vermilion">
+          {project.ctaLabel}
+          <span aria-hidden="true">→</span>
+        </span>
       </div>
     </a>
   )
 }
 
-function ToolCard({ project }: { project: Project }) {
+function ToolCard({ project }: { project: ToolProject }) {
   return (
     <a
       href={project.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex flex-col overflow-hidden rounded-xl border border-ink/[0.1] bg-paper-card transition-all duration-200 ease-ios hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+      className="group flex flex-col gap-3.5 rounded-xl border border-ink/10 bg-paper-card p-4 transition-colors hover:border-ink/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper sm:p-5"
     >
-      <div className="aspect-[16/10] w-full overflow-hidden border-b border-ink/[0.08] bg-[#EDE8DC]">
-        {project.cover && (
-          <img
-            src={project.cover}
-            alt={project.title}
-            className="h-full w-full object-cover transition-transform duration-300 ease-ios group-hover:scale-[1.03]"
-          />
-        )}
-      </div>
-      <div className="flex flex-1 flex-col justify-between gap-3 p-4">
-        <div className="flex flex-col gap-1.5">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="text-[15px] font-semibold leading-snug text-ink">
-              {project.title}
-            </h3>
-            <span className="shrink-0 text-[11px] font-medium text-muted">
-              {project.status}
-            </span>
-          </div>
-          <p className="text-[12.5px] leading-relaxed text-ink/65">
-            {project.description}
-          </p>
-        </div>
-
-        <div className="flex items-center justify-between gap-2 pt-1">
-          <div className="flex flex-wrap gap-1.5">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded border border-ink/[0.1] bg-paper/80 px-1.5 py-0.5 text-[10px] font-medium tracking-wider text-muted"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-          <span className="text-[12px] font-medium text-muted transition-colors group-hover:text-vermilion">
-            {project.ctaLabel} →
-          </span>
+      <div className="flex items-center gap-3">
+        <span className="tool-icon" data-icon={project.icon}>
+          <IconTool name={project.icon} className="h-5 w-5" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h3 className="text-[15px] font-semibold leading-snug text-ink">{project.title}</h3>
+          <span className="text-[12px] text-muted">{project.status}</span>
         </div>
       </div>
+      <p className="flex-1 text-[13px] leading-relaxed text-ink/70">{project.description}</p>
+      <span className="inline-flex items-center gap-1 self-start text-[12px] font-medium text-ink/75 transition-colors group-hover:text-vermilion">
+        {project.ctaLabel}
+        <span aria-hidden="true">→</span>
+      </span>
     </a>
   )
+}
+
+const githubArchive: ToolProject = {
+  id: 'github-archive',
+  tier: 'more',
+  title: '更多代码与实验项目',
+  href: profile.social.github,
+  status: 'GitHub',
+  icon: 'github',
+  description: '查看其余脚本、工作流与开源仓库。',
+  ctaLabel: '浏览仓库',
 }
 
 function SocialLink({
@@ -406,14 +351,10 @@ export default function App() {
           </div>
         </section>
 
-        <main className="mt-12 flex flex-col gap-14 sm:mt-14 sm:gap-16">
+        <main className="mt-12 flex flex-col gap-12 sm:mt-14 sm:gap-14">
           {/* 01 Featured Works */}
           <section id="featured" className="flex flex-col gap-6 scroll-mt-20">
-            <SectionHeader
-              index="01"
-              title="重点作品"
-              subtitle="持续投入的独立产品与内容平台"
-            />
+            <SectionHeader title="重点作品" />
 
             {flagship && <FlagshipCard project={flagship} />}
 
@@ -426,38 +367,14 @@ export default function App() {
 
           {/* 02 Tools & Open Source */}
           <section id="tools" className="flex flex-col gap-6 scroll-mt-20">
-            <SectionHeader
-              index="02"
-              title="工具与开源"
-              subtitle="浏览器小工具、命令行与开发辅助扩展"
-            />
+            <SectionHeader title="工具与开源" />
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {moreTools.map((project) => (
                 <ToolCard key={project.id} project={project} />
               ))}
 
-              <a
-                href={profile.social.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex min-h-[210px] flex-col justify-between rounded-xl border border-dashed border-ink/20 bg-paper-card/45 p-5 transition-colors hover:border-ink/40 hover:bg-paper-card"
-              >
-                <div className="flex flex-col gap-2">
-                  <span className="text-[11px] font-semibold tracking-wider text-muted">
-                    GITHUB ARCHIVE
-                  </span>
-                  <h3 className="text-[16px] font-semibold text-ink">
-                    更多代码与实验项目
-                  </h3>
-                  <p className="text-[13px] leading-relaxed text-muted">
-                    在 GitHub 查看其余脚本、工作流与开源仓库。
-                  </p>
-                </div>
-                <span className="text-[13px] font-semibold text-ink/75 group-hover:text-vermilion">
-                  前往 GitHub @chess99 →
-                </span>
-              </a>
+              <ToolCard project={githubArchive} />
             </div>
           </section>
 
