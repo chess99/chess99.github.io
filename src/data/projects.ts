@@ -25,6 +25,14 @@ export const projects: Project[] = [
     cover: '/covers/markgleam.jpg',
   },
   {
+    id: 'signature-composer',
+    title: '逐字签名',
+    description: '免费开源的逐字手写签名工具，支持自然笔锋与透明 PNG 导出，笔迹仅在浏览器本地处理。',
+    href: 'https://cearl.cc/signature-composer/',
+    tags: ['TOOL', 'WEB'],
+    cover: '/covers/signature-composer.svg',
+  },
+  {
     id: 'trading-os',
     title: 'Trading OS',
     description: '覆盖 A 股、港股与美股的投资研究工作台，汇集公司、行业和宏观研究。',
