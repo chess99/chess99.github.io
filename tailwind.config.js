@@ -4,31 +4,37 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: '#F2F0E6',
-        ink: '#1A1A1A',
-        muted: '#666666',
-        'paper-2': '#EEECE2',
-        'ink-2': '#222222',
+        paper: '#F4F1E8',
+        'paper-card': '#FCFAF4',
+        ink: '#1C1B19',
+        muted: '#6B665D',
+        vermilion: '#AB4229',
       },
       fontFamily: {
         serif: [
           'Cormorant Garamond',
           'EB Garamond',
           'Garamond',
-          'Times New Roman',
-          'Times',
+          'Georgia',
           'serif',
         ],
-        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+        sans: [
+          'Inter',
+          'system-ui',
+          '-apple-system',
+          'PingFang SC',
+          'Hiragino Sans GB',
+          'Microsoft YaHei',
+          'sans-serif',
+        ],
       },
       boxShadow: {
-        subtle: '0 14px 40px rgba(0,0,0,0.10)',
+        subtle: '0 14px 40px rgba(28, 27, 25, 0.08)',
       },
       transitionTimingFunction: {
-        'ios': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        ios: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
     },
   },
   plugins: [],
 }
-
