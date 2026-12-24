@@ -14,6 +14,7 @@
 - 日轨 Dayline：https://dayline.cearl.cc — 多轨时间轴独立应用，自动记录并回顾每一天
 - 晨笙阅读：https://read.cearl.cc — AI 驱动的书籍解读与知识分享平台
 - MarkGleam：https://markgleam.com — 浏览器本地运行的内容视觉工作台
+- Cearl Tab Out：https://cearl.cc/tab-out/ — Chrome 标签页管理与批量关闭扩展
 - 逐字签名：https://cearl.cc/signature-composer/ — 免费开源的逐字手写签名工具，导出透明 PNG
 - GitHub：https://github.com/chess99
 
@@ -22,6 +23,7 @@
 - 日轨 Dayline：将手机应用、Mac 工作时段、位置轨迹、运动与照片对齐到同一时间轴 — https://dayline.cearl.cc
 - 晨笙阅读：AI 驱动的书籍解读与知识分享平台 — https://read.cearl.cc
 - MarkGleam：支持 Markdown、代码、公式和图表，导出图片与 PDF — https://markgleam.com
+- Cearl Tab Out：按网站或原生标签组清理、同组去重、整批恢复，提供中英文界面与在线演示 — https://cearl.cc/tab-out/
 - 逐字签名：逐字手写并合并导出透明 PNG 签名，纯浏览器本地处理 — https://cearl.cc/signature-composer/
 - Trading OS：覆盖 A 股、港股与美股的公司、行业和宏观研究工作台 — https://github.com/chess99/trading-os
 - Tidy：本地照片/视频整理与去重工具 — https://github.com/chess99/tidy

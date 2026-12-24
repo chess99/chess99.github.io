@@ -55,6 +55,17 @@ export const projects: (FeaturedProject | ToolProject)[] = [
     ctaLabel: '打开工作台',
   },
   {
+    id: 'tab-out',
+    title: 'Cearl Tab Out',
+    description:
+      '在新标签页连点同一个 × 逐页清理，或按网站和标签组批量关闭。保留固定页，误关可整批找回。',
+    href: 'https://cearl.cc/tab-out/',
+    icon: 'tabs',
+    tier: 'more',
+    status: 'Chrome 扩展',
+    ctaLabel: '在线体验',
+  },
+  {
     id: 'signature-composer',
     title: '逐字签名',
     description:

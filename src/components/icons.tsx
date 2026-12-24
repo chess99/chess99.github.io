@@ -9,6 +9,7 @@ export function IconGitHub(props: SVGProps<SVGSVGElement>) {
 }
 
 const toolIconPaths = {
+  tabs: 'M8 3h8M5 6h14M5 9h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm5 4 4 4m0-4-4 4',
   pen: 'M4 19h16M5 15l1-4L15 2l4 4-9 9-5 1zm8-11 4 4',
   chart: 'M4 4v15h16M7 14l4-5 3 3 5-6M16 6h3v3',
   folder: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7zm5 6h8m-6 3h4',
