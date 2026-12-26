@@ -1,0 +1,36 @@
+.cearl-collector { min-height: 120px; }
+.cearl-consent:not([hidden]) {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  width: min(94%, 760px);
+  box-sizing: border-box;
+  padding: 12px 14px;
+  margin: 12px auto;
+  color: #36332e;
+  background: #fffefb;
+  border: 1px solid #ded9d0;
+  border-radius: 14px;
+  box-shadow: 0 6px 24px #3421121a;
+  font: 14px/1.6 system-ui, sans-serif;
+}
+.cearl-consent span { flex: 1 1 300px; }
+.cearl-consent a { color: #973610; text-decoration: underline; }
+.cearl-consent button, .cearl-settings {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.cearl-consent button { min-height: 38px; padding: 6px 15px; border: 1px solid #dbd4c9; border-radius: 9px; }
+.cearl-consent button:hover, .cearl-consent button:focus-visible { border-color: #953721; color: #953721; }
+.cearl-consent button[aria-pressed=true] { background: #f6e9e0; border-color: #953721; }
+.cearl-settings { padding: 0; white-space: nowrap; }
+.cearl-settings:hover { text-decoration: underline; }
+@media (max-width: 530px) {
+  .cearl-consent:not([hidden]) { font-size: 13px; gap: 8px; }
+  .cearl-consent span { flex-basis: 100%; }
+  .cearl-consent button { flex: 1; min-height: 42px; }
+}

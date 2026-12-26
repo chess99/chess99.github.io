@@ -1,4 +1,5 @@
 import { readFile, writeFile, rm } from 'node:fs/promises'
+import { writeSitemaps } from './sitemaps.mjs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
@@ -16,7 +17,7 @@ async function prerender() {
     // 2. 加载服务端入口 (SSG Bundle)
     // 注意：需要 import 绝对路径
     const serverEntryUrl = pathToFileURL(join(serverDist, 'entry-server.js')).href
-    const { render } = await import(serverEntryUrl)
+    const { render, projects } = await import(serverEntryUrl)
 
     // 3. 渲染应用为 HTML 字符串
     const appHtml = render()
@@ -27,7 +28,8 @@ async function prerender() {
 
     // 5. 写回 index.html
     await writeFile(templatePath, html)
-    
+    await writeSitemaps(dist, projects)
+
     console.log('[prerender] Pre-rendered index.html')
 
     // 6. 清理服务端构建产物

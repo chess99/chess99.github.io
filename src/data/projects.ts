@@ -6,6 +6,7 @@ interface ProjectDetails {
   description: string
   href: string
   ctaLabel: string
+  sitemap?: string
 }
 
 export interface FeaturedProject extends ProjectDetails {
@@ -60,6 +61,7 @@ export const projects: (FeaturedProject | ToolProject)[] = [
     description:
       '在新标签页连点同一个 × 逐页清理，或按网站和标签组批量关闭。保留固定页，误关可整批找回。',
     href: 'https://cearl.cc/tab-out/',
+    sitemap: 'sitemap.xml',
     icon: 'tabs',
     tier: 'more',
     status: 'Chrome 扩展',
@@ -69,7 +71,7 @@ export const projects: (FeaturedProject | ToolProject)[] = [
     id: 'signature-composer',
     title: '逐字签名',
     description:
-      '逐字手写并合成透明 PNG 电子签名，支持自然笔锋、墨色与字间距调节，零上传纯本地处理。',
+      '逐字手写并合成透明 PNG 电子签名，支持自然笔锋、墨色与字间距调节，笔迹仅在本地处理。',
     href: 'https://cearl.cc/signature-composer/',
     icon: 'pen',
     tier: 'more',
@@ -83,17 +85,6 @@ export const projects: (FeaturedProject | ToolProject)[] = [
       '覆盖 A 股、港股与美股的投资研究工作台，汇集公司、行业和宏观研究工作流。',
     href: 'https://github.com/chess99/trading-os',
     icon: 'chart',
-    tier: 'more',
-    status: '开源',
-    ctaLabel: '查看仓库',
-  },
-  {
-    id: 'tidy',
-    title: 'Tidy',
-    description:
-      '本地照片 / 视频整理与去重工具，以内容哈希为主键，支持可恢复一致性落盘。',
-    href: 'https://github.com/chess99/tidy',
-    icon: 'folder',
     tier: 'more',
     status: '开源',
     ctaLabel: '查看仓库',

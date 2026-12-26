@@ -36,6 +36,7 @@ function FlagshipCard({ project }: { project: FeaturedProject }) {
   return (
     <a
       href={project.href}
+      data-product-id={project.id}
       target="_blank"
       rel="noopener noreferrer"
       className="group grid grid-cols-1 overflow-hidden rounded-2xl border border-ink/[0.1] bg-paper-card shadow-sm transition-all duration-300 ease-ios hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper lg:grid-cols-12"
@@ -83,6 +84,7 @@ function FeaturedCard({ project }: { project: FeaturedProject }) {
   return (
     <a
       href={project.href}
+      data-product-id={project.id}
       target="_blank"
       rel="noopener noreferrer"
       className="group flex flex-col overflow-hidden rounded-2xl border border-ink/[0.1] bg-paper-card shadow-sm transition-all duration-300 ease-ios hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
@@ -110,6 +112,7 @@ function ToolCard({ project }: { project: ToolProject }) {
   return (
     <a
       href={project.href}
+      data-product-id={project.id}
       target="_blank"
       rel="noopener noreferrer"
       className="group flex flex-col gap-3.5 rounded-xl border border-ink/10 bg-paper-card p-4 transition-colors hover:border-ink/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper sm:p-5"
@@ -133,7 +136,7 @@ function ToolCard({ project }: { project: ToolProject }) {
 }
 
 const githubArchive: ToolProject = {
-  id: 'github-archive',
+  id: 'github',
   tier: 'more',
   title: '更多代码与实验项目',
   href: profile.social.github,
@@ -155,6 +158,7 @@ function SocialLink({
   return (
     <a
       href={href}
+      data-product-id={href === profile.social.github ? 'github' : undefined}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
@@ -225,6 +229,13 @@ function WechatButton({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  React.useEffect(() => {
+    if (location.origin !== 'https://cearl.cc' || document.querySelector('script[src="/metrics/site.js"]')) return
+    const script = document.createElement('script')
+    script.src = '/metrics/site.js'
+    document.head.append(script)
+  }, [])
+
   const featured = projects.filter((p) => p.tier === 'featured')
   const flagship = featured[0]
   const featuredDuo = featured.slice(1)
@@ -250,6 +261,7 @@ export default function App() {
               工具与开源
             </a>
             <a
+              data-product-id="blog"
               href={profile.blog}
               target="_blank"
               rel="noopener noreferrer"
@@ -258,6 +270,7 @@ export default function App() {
               博客 ↗
             </a>
             <a
+              data-product-id="github"
               href={profile.social.github}
               target="_blank"
               rel="noopener noreferrer"
@@ -297,6 +310,7 @@ export default function App() {
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
+                data-product-id="blog"
                 href={profile.blog}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -334,6 +348,7 @@ export default function App() {
 
             <a
               href={flagship.href}
+              data-product-id={flagship.id}
               target="_blank"
               rel="noopener noreferrer"
               className="group flex flex-col gap-1 rounded-xl border border-ink/[0.1] bg-paper-card/85 px-4 py-3 text-left transition-colors hover:border-vermilion/40 lg:w-full lg:max-w-[260px]"
@@ -392,6 +407,7 @@ export default function App() {
               </p>
             </div>
             <a
+              data-product-id="blog"
               href={profile.blog}
               target="_blank"
               rel="noopener noreferrer"
@@ -408,32 +424,10 @@ export default function App() {
             © {new Date().getFullYear()} {profile.name}（{profile.nameEn}）·{' '}
             {profile.domain}
           </p>
-          <div className="flex flex-wrap items-center gap-5">
+          <div className="flex flex-wrap items-center gap-5" data-analytics-footer="">
+            <a href="/privacy/" className="hover:text-ink">隐私说明</a>
             <a
-              href="https://dayline.cearl.cc/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-ink"
-            >
-              日轨 Dayline
-            </a>
-            <a
-              href="https://read.cearl.cc/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-ink"
-            >
-              晨笙阅读
-            </a>
-            <a
-              href="https://cearl.cc/signature-composer/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-ink"
-            >
-              逐字签名
-            </a>
-            <a
+              data-product-id="blog"
               href={profile.blog}
               target="_blank"
               rel="noopener noreferrer"
