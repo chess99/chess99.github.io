@@ -31,9 +31,10 @@ node --test scripts/site.test.mjs
 
 | 事件 | 口径 |
 | --- | --- |
-| `open_tab_out`、`open_signature_composer` 等 | 首页卡片或导航跳转 |
+| `open_tenonbox`、`open_tab_out`、`open_signature_composer` 等 | 首页卡片或导航跳转 |
 | `demo_start`、`demo_complete`、`demo_reopen` | 演示开始、第一次清空一个模拟组、重新打开 |
 | `store_click`、`release_click` | 前往应用商店、GitHub 发布页。实际安装量以商店报告为准 |
+| `copy_command`、`source_click` | TenonBox 官网复制命令成功、前往源码仓库 |
 | `signature_start`、`signature_preview` | 首次完成落笔、打开合并预览 |
 | `signature_download`、`signature_copy` | 发起下载、成功写入剪贴板 |
 

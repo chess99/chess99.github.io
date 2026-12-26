@@ -18,6 +18,7 @@
 - 日轨 Dayline：将手机应用、Mac 工作时段、位置轨迹、运动与照片对齐到同一时间轴 — https://dayline.cearl.cc
 - 晨笙阅读：AI 驱动的书籍解读与知识分享平台 — https://read.cearl.cc
 - MarkGleam：支持 Markdown、代码、公式和图表，导出图片与 PDF — https://markgleam.com
+- TenonBox 榫盒：面向独立开发者的开源 SaaS 模板，提供账号、支付、订阅、积分和管理后台 — https://cearl.cc/TenonBox/
 - Cearl Tab Out：按网站或原生标签组清理、同组去重、整批恢复，提供中英文界面与在线演示 — https://cearl.cc/tab-out/
 - 逐字签名：逐字手写并合并导出透明 PNG 签名，笔迹仅在浏览器内处理 — https://cearl.cc/signature-composer/
 - Trading OS：覆盖 A 股、港股与美股的公司、行业和宏观研究工作台 — https://github.com/chess99/trading-os

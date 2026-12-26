@@ -5,12 +5,13 @@
   const path = new URL(document.querySelector('link[rel=canonical]')?.href || location.href).pathname
   if (location.pathname.replace(/index\.html$/, '') !== path) return
   const events = {
-    home: ['dayline', 'ai-reading', 'markgleam', 'tab-out', 'signature-composer', 'trading-os',
+    home: ['dayline', 'ai-reading', 'markgleam', 'tenonbox', 'tab-out', 'signature-composer', 'trading-os',
       'mp-lens', 'mp-component-navigator', 'github', 'blog'].map(id => 'open_' + id.replaceAll('-', '_')),
+    tenonbox: ['copy_command', 'source_click', 'release_click'],
     'tab-out': ['demo_start', 'demo_complete', 'demo_reopen', 'store_click', 'release_click'],
     'signature-composer': ['signature_start', 'signature_preview', 'signature_download', 'signature_copy'],
   }
-  const product = path === '/privacy/' ? 'home' : path.split('/')[1] || 'home'
+  const product = path === '/privacy/' ? 'home' : path.split('/')[1].toLowerCase() || 'home'
   if (!Object.hasOwn(events, product)) return
 
   const key = 'cearl.analytics.v1'
@@ -71,6 +72,9 @@
     if (!link) return
     if (product === 'home' && link.dataset.productId) {
       track('open_' + link.dataset.productId.replaceAll('-', '_'))
+    } else if (product === 'tenonbox' && link.hostname === 'github.com') {
+      if (link.pathname === '/chess99/TenonBox') track('source_click')
+      if (link.pathname.startsWith('/chess99/TenonBox/releases/')) track('release_click')
     } else if (product === 'tab-out') {
       if (link.hostname === 'chromewebstore.google.com') track('store_click')
       if (link.hostname === 'github.com' && link.pathname.startsWith('/chess99/tab-out/releases/')) {
@@ -103,7 +107,7 @@
     'Allow Google Analytics and Baidu Analytics to use cookies for page views and feature usage?'
   )
   const policy = document.createElement('a')
-  policy.href = en ? '/tab-out/en/privacy/#analytics' : '/privacy/'
+  policy.href = !en ? '/privacy/' : product === 'tenonbox' ? '/privacy/#en' : '/tab-out/en/privacy/#analytics'
   policy.textContent = text('了解详情', 'Details')
   policy.target = '_blank'
   policy.rel = 'noopener noreferrer'

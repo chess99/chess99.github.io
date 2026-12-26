@@ -56,6 +56,17 @@ export const projects: (FeaturedProject | ToolProject)[] = [
     ctaLabel: '打开工作台',
   },
   {
+    id: 'tenonbox',
+    title: 'TenonBox 榫盒',
+    description:
+      '面向独立开发者的开源 SaaS 模板，内置登录、支付、订阅、积分和管理后台。克隆源码就能在本机试用。',
+    href: 'https://cearl.cc/TenonBox/',
+    cover: { src: '/covers/tenonbox.webp', width: 1200, height: 750 },
+    tier: 'featured',
+    sitemap: 'sitemap.xml',
+    ctaLabel: '预览模板',
+  },
+  {
     id: 'tab-out',
     title: 'Cearl Tab Out',
     description:

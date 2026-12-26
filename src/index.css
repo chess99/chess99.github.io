@@ -69,6 +69,14 @@
     background-color: #e7e8de;
   }
 
+  .product-preview[data-project="tenonbox"] {
+    background-color: #f0e2d9;
+  }
+
+  .product-preview.preview-compact {
+    padding: 5% 8%;
+  }
+
   .product-preview img {
     display: block;
     width: 100%;

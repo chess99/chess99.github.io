@@ -89,7 +89,7 @@ function FeaturedCard({ project }: { project: FeaturedProject }) {
       rel="noopener noreferrer"
       className="group flex flex-col overflow-hidden rounded-2xl border border-ink/[0.1] bg-paper-card shadow-sm transition-all duration-300 ease-ios hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
     >
-      <ProductPreview project={project} className="aspect-[16/10] border-b border-ink/[0.08]" />
+      <ProductPreview project={project} className="preview-compact aspect-[16/10] border-b border-ink/[0.08]" />
       <div className="flex flex-1 flex-col justify-between gap-4 p-5 sm:p-6">
         <div className="space-y-2">
           <h3 className="text-[18px] font-semibold tracking-tight text-ink">
@@ -238,7 +238,7 @@ export default function App() {
 
   const featured = projects.filter((p) => p.tier === 'featured')
   const flagship = featured[0]
-  const featuredDuo = featured.slice(1)
+  const featuredCards = featured.slice(1)
   const moreTools = projects.filter((p) => p.tier === 'more')
 
   return (
@@ -373,8 +373,8 @@ export default function App() {
 
             {flagship && <FlagshipCard project={flagship} />}
 
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-              {featuredDuo.map((project) => (
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              {featuredCards.map((project) => (
                 <FeaturedCard key={project.id} project={project} />
               ))}
             </div>
