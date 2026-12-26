@@ -16,7 +16,7 @@ node --test scripts/site.test.mjs
 
 ## 站点地图
 
-构建时，`scripts/sitemaps.mjs` 根据项目注册表生成发布目录中的两份地图，覆盖静态目录中的同名文件。不要手工维护生成结果。
+构建时，`scripts/sitemaps.mjs` 根据 `src/data/projects.ts` 生成 `dist/sitemap.xml` 和 `dist/sitemap-main.xml`。在 `npm run build` 后检查这两份文件，无需在 `public/` 保留副本。
 
 - `/sitemap.xml` 是根索引。`robots.txt` 与搜索后台只需登记这个地址。
 - `/sitemap-main.xml` 列出主页、隐私说明和没有独立站点地图的同域产品页。
